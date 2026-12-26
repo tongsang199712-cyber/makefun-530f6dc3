@@ -1,19 +1,25 @@
-"""Typing dots, then nothing: the one-liner; writes entry.txt."""
+"""Typing dots, then nothing: one-liner; writes entry.txt."""
+
 import os
 
-LINE = "Those dots stopped and I already rehearsed three replies, ate the last dumpling, and forgave you twice."
+TEXT = (
+    "Dots gone. I've drafted three replies, eaten the last cold dumpling, "
+    "and forgiven you twice for something you haven't even typed yet."
+)
 
-def main():
+
+def main() -> None:
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        target = "/output/entry.txt"
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
     except OSError:
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE)
-    print(len(LINE))
+        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
+    print(len(TEXT))
+
 
 if __name__ == "__main__":
     main()
